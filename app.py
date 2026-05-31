@@ -5,6 +5,7 @@ import joblib
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CSV_PATH = os.path.join(BASE_DIR, "laptop_price.csv")
 
 st.set_page_config(page_title="Laptop Price Predictor", page_icon="💻", layout="wide")
 
@@ -14,6 +15,18 @@ def load_model_bundle():
     if not os.path.exists(path):
         return None
     return joblib.load(path)
+
+@st.cache_data
+def load_product_mapping():
+    """Load Company -> Products mapping from the dataset."""
+    if not os.path.exists(CSV_PATH):
+        return {}
+    df = pd.read_csv(CSV_PATH, encoding='latin1')
+    mapping = {}
+    for company in sorted(df['Company'].dropna().unique()):
+        products = sorted(df[df['Company'] == company]['Product'].dropna().unique().tolist())
+        mapping[company] = products
+    return mapping
 
 def prepare_input_for_prediction(input_dict, bundle):
     sample = pd.DataFrame([input_dict])
@@ -30,6 +43,7 @@ st.title("💻 Laptop Price Predictor")
 st.markdown("Predict laptop prices based on specifications using a **Machine Learning** model.")
 
 bundle = load_model_bundle()
+product_mapping = load_product_mapping()
 
 if bundle is None:
     st.error("Model file `laptop_price_model.pkl` not found. Please run the notebook first to generate the model.")
@@ -40,7 +54,18 @@ category_options = bundle['category_options']
 st.sidebar.header("🔧 Laptop Specifications")
 
 company = st.sidebar.selectbox("Company", sorted(category_options.get('Company', [])))
-product = st.sidebar.text_input("Product", value="MacBook Pro")
+
+# Dynamic Product dropdown based on selected Company
+if product_mapping and company in product_mapping:
+    product_options = product_mapping[company]
+    # Default to first product, or a sensible default if available
+    default_product = product_options[0] if product_options else ""
+else:
+    product_options = []
+    default_product = ""
+
+product = st.sidebar.selectbox("Product", product_options, index=0 if product_options else None)
+
 type_name = st.sidebar.selectbox("TypeName", sorted(category_options.get('TypeName', [])))
 opsys = st.sidebar.selectbox("Operating System", sorted(category_options.get('OpSys', [])))
 cpu_brand = st.sidebar.selectbox("CPU Brand", sorted(category_options.get('Cpu_Brand', [])))
