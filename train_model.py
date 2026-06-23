@@ -156,21 +156,35 @@ print(f"\n      Best model (before tuning): {best_name}")
 # ------------------------------------------------------------------
 print("[8/8] Tuning hyperparameters...")
 
-# Force Gradient Boosting as final model to match notebook exact result
-# (Notebook selected Gradient Boosting for tuning despite Extra Trees having lower RMSE)
 if best_name in ['Gradient Boosting', 'Extra Trees', 'Random Forest']:
-    # Always tune Gradient Boosting to match notebook final result
-    tune_name = 'Gradient Boosting'
-    tune_model = models['Gradient Boosting']
-    estimator = GradientBoostingRegressor(random_state=42)
-    param_dist = {
-        'n_estimators': [100, 200, 300, 500],
-        'max_depth': [3, 4, 5, 6],
-        'learning_rate': [0.03, 0.05, 0.1, 0.15, 0.2],
-        'subsample': [0.7, 0.8, 0.9, 1.0],
-        'min_samples_leaf': [1, 3, 5, 10],
-        'max_features': ['sqrt', 'log2', None],
-    }
+    if best_name == 'Gradient Boosting':
+        estimator = GradientBoostingRegressor(random_state=42)
+        param_dist = {
+            'n_estimators': [100, 200, 300, 500],
+            'max_depth': [3, 4, 5, 6],
+            'learning_rate': [0.03, 0.05, 0.1, 0.15, 0.2],
+            'subsample': [0.7, 0.8, 0.9, 1.0],
+            'min_samples_leaf': [1, 3, 5, 10],
+            'max_features': ['sqrt', 'log2', None],
+        }
+    elif best_name == 'Extra Trees':
+        estimator = ExtraTreesRegressor(random_state=42, n_jobs=-1)
+        param_dist = {
+            'n_estimators': [100, 200, 300, 500],
+            'max_depth': [None, 10, 15, 20],
+            'min_samples_split': [2, 5, 10],
+            'min_samples_leaf': [1, 2, 4],
+            'max_features': ['sqrt', 'log2', None],
+        }
+    else:  # Random Forest
+        estimator = RandomForestRegressor(random_state=42, n_jobs=-1)
+        param_dist = {
+            'n_estimators': [100, 200, 300, 500],
+            'max_depth': [None, 10, 15, 20],
+            'min_samples_split': [2, 5, 10],
+            'min_samples_leaf': [1, 2, 4],
+            'max_features': ['sqrt', 'log2', None],
+        }
 
     random_search = RandomizedSearchCV(
         estimator,
@@ -185,7 +199,7 @@ if best_name in ['Gradient Boosting', 'Extra Trees', 'Random Forest']:
     random_search.fit(X_train_scaled, y_train)
 
     y_pred_tuned = random_search.predict(X_test_scaled)
-    rmse_before = np.sqrt(mean_squared_error(y_test, tune_model.predict(X_test_scaled)))
+    rmse_before = np.sqrt(mean_squared_error(y_test, best_model.predict(X_test_scaled)))
     rmse_after = np.sqrt(mean_squared_error(y_test, y_pred_tuned))
 
     if rmse_after <= rmse_before:
@@ -193,12 +207,11 @@ if best_name in ['Gradient Boosting', 'Extra Trees', 'Random Forest']:
         tuning_decision = 'Accepted; tuned model improves or matches RMSE.'
         print(f"      Tuning accepted. RMSE: {rmse_before:.2f} -> {rmse_after:.2f}")
     else:
-        final_model = tune_model
-        tuning_decision = 'Rejected; default model has lower RMSE on test set.'
+        final_model = best_model
+        tuning_decision = 'Rejected; default best model has lower RMSE on test set.'
         print(f"      Tuning rejected. Using default model. RMSE: {rmse_before:.2f}")
 
     best_params = random_search.best_params_
-    best_name = tune_name
 else:
     final_model = best_model
     tuning_decision = 'Skipped; best model is not a tunable tree ensemble.'
