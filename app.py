@@ -11,154 +11,219 @@ st.set_page_config(
     page_title="Big Bang Laptop Sales — Smart Laptop Price Predictor",
     page_icon="💻",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
-# ── Enter Komputer Inspired CSS ──────────────────────────────────────────────
+# ── AGRES.ID Inspired CSS ────────────────────────────────────────────────────
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
 
-/* Top Header Bar */
-.topbar {
-    background: linear-gradient(90deg, #0056b3 0%, #007bff 100%);
+/* Header */
+.header-bar {
+    background: linear-gradient(90deg, #0d47a1 0%, #1976d2 100%);
     padding: 1rem 2rem;
-    border-radius: 0.5rem;
+    border-radius: 0 0 1rem 1rem;
     color: white;
     margin-bottom: 1.5rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 20px rgba(13,71,161,0.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-.topbar h1 { font-size: 1.8rem; font-weight: 700; margin: 0; letter-spacing: -0.3px; }
-.topbar p { font-size: 0.95rem; opacity: 0.92; margin: 0.2rem 0 0 0; }
+.header-bar .brand { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+.header-bar .tagline { font-size: 0.85rem; opacity: 0.9; font-weight: 400; }
 
-/* Price Tag - Orange like Enter Komputer */
-.price-box {
-    background: #fff;
-    border: 2px solid #ff6600;
-    border-radius: 0.75rem;
-    padding: 1.5rem 2rem;
+/* Trust Badges Row */
+.trust-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+.trust-badge {
+    background: #e3f2fd;
+    border: 1px solid #bbdefb;
+    border-radius: 2rem;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0d47a1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Hero Banner */
+.hero-banner {
+    background: linear-gradient(135deg, #1976d2 0%, #42a5f5 50%, #90caf9 100%);
+    border-radius: 1rem;
+    padding: 2.5rem 2rem;
+    color: white;
     text-align: center;
-    box-shadow: 0 4px 15px rgba(255,102,0,0.12);
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 30px rgba(25,118,210,0.2);
+}
+.hero-banner h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+.hero-banner p { font-size: 1.1rem; opacity: 0.95; margin: 0; font-weight: 500; }
+
+/* Filter Panel */
+.filter-panel {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 2rem;
+}
+.filter-panel h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0d47a1;
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e3f2fd;
+}
+
+/* Price Box */
+.price-box {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    border: 2px solid #ff9800;
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(255,152,0,0.15);
     margin-bottom: 1.5rem;
 }
 .price-tag {
-    font-size: 2.8rem;
-    font-weight: 700;
-    color: #ff6600;
-    line-height: 1.1;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #e65100;
+    line-height: 1;
 }
 .price-sub {
-    font-size: 0.9rem;
-    color: #666;
-    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    color: #bf360c;
+    margin-top: 0.6rem;
+    font-weight: 500;
 }
 
 /* Product Cards */
 .prod-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.6rem;
-    padding: 1rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    transition: all 0.2s ease;
+    border: 1px solid #e0e0e0;
+    border-radius: 0.75rem;
+    padding: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: all 0.25s ease;
     height: 100%;
 }
 .prod-card:hover {
-    border-color: #007bff;
-    box-shadow: 0 6px 18px rgba(0,123,255,0.15);
-    transform: translateY(-3px);
+    border-color: #1976d2;
+    box-shadow: 0 8px 24px rgba(25,118,210,0.12);
+    transform: translateY(-4px);
 }
 .prod-card .brand {
     font-size: 0.75rem;
-    font-weight: 600;
-    color: #007bff;
+    font-weight: 700;
+    color: #1976d2;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
 }
 .prod-card .prod-name {
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: #1a202c;
-    margin: 0.2rem 0 0.5rem 0;
+    color: #212121;
+    margin: 0.3rem 0 0.6rem 0;
     line-height: 1.3;
 }
 .prod-card .specs {
     font-size: 0.82rem;
-    color: #4a5568;
-    line-height: 1.5;
+    color: #616161;
+    line-height: 1.6;
 }
 .prod-card .price {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #ff6600;
-    margin-top: 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #e65100;
+    margin-top: 0.6rem;
 }
 
 /* Selling Points */
 .selling-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-top: 4px solid #007bff;
-    border-radius: 0.5rem;
-    padding: 1rem;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    border: 1px solid #e0e0e0;
+    border-top: 4px solid #1976d2;
+    border-radius: 0.6rem;
+    padding: 1.1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     height: 100%;
 }
-.selling-card h4 { margin: 0 0 0.3rem 0; font-size: 0.95rem; color: #1a202c; font-weight: 600; }
-.selling-card p { margin: 0; font-size: 0.85rem; color: #4a5568; }
+.selling-card h4 { margin: 0 0 0.3rem 0; font-size: 0.95rem; color: #1565c0; font-weight: 700; }
+.selling-card p { margin: 0; font-size: 0.85rem; color: #424242; line-height: 1.5; }
 
 /* Insight Box */
 .insight-box {
-    background: #fffbeb;
-    border-left: 4px solid #f59e0b;
-    border-radius: 0.4rem;
-    padding: 1rem 1.2rem;
+    background: #fff8e1;
+    border-left: 5px solid #ffc107;
+    border-radius: 0.5rem;
+    padding: 1.2rem;
     margin-top: 1rem;
 }
-.insight-box h4 { margin: 0 0 0.3rem 0; color: #92400e; font-size: 0.95rem; font-weight: 600; }
-.insight-box p { margin: 0; color: #92400e; font-size: 0.9rem; }
+.insight-box h4 { margin: 0 0 0.3rem 0; color: #f57f17; font-size: 1rem; font-weight: 700; }
+.insight-box p { margin: 0; color: #5d4037; font-size: 0.92rem; line-height: 1.6; }
 
 /* Section Titles */
 .section-title {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
     font-weight: 700;
-    color: #1a202c;
-    margin: 1.5rem 0 0.8rem 0;
-    padding-bottom: 0.3rem;
-    border-bottom: 2px solid #007bff;
+    color: #0d47a1;
+    margin: 2rem 0 1rem 0;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid #1976d2;
     display: inline-block;
 }
 
 /* Tagline */
 .tagline-box {
-    background: #f0f7ff;
-    border-radius: 0.5rem;
-    padding: 1rem 1.5rem;
+    background: #e3f2fd;
+    border-radius: 0.75rem;
+    padding: 1.2rem 1.5rem;
     text-align: center;
     margin-bottom: 1.5rem;
-    border: 1px solid #bfdbfe;
+    border: 1px solid #bbdefb;
 }
 .tagline-text {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #0056b3;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0d47a1;
     margin: 0;
 }
 
 /* Buttons */
 .stButton>button {
-    background-color: #007bff !important;
+    background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%) !important;
     color: white !important;
-    font-weight: 600 !important;
-    border-radius: 0.4rem !important;
+    font-weight: 700 !important;
+    border-radius: 0.6rem !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(255,152,0,0.3) !important;
+    padding: 0.6rem 2rem !important;
 }
 .stButton>button:hover {
-    background-color: #0056b3 !important;
+    background: linear-gradient(90deg, #f57c00 0%, #ef6c00 100%) !important;
+    box-shadow: 0 6px 16px rgba(255,152,0,0.4) !important;
 }
 
-/* Sidebar headers */
-.css-1lcbmhc { color: #0056b3; }
+/* Configurator grid labels */
+.cfg-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #424242;
+    margin-bottom: 0.2rem;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -287,65 +352,133 @@ if bundle is None:
 
 category_options = bundle['category_options']
 
-# ── Top Header Bar ───────────────────────────────────────────────────────────
+# ── Session State Init for Dynamic Product Dropdown ──────────────────────────
+if "prev_company" not in st.session_state:
+    st.session_state.prev_company = None
+if "selected_product" not in st.session_state:
+    st.session_state.selected_product = None
+
+# ── Header Bar ───────────────────────────────────────────────────────────────
 st.markdown("""
-    <div class="topbar">
-        <h1>💻 Big Bang Laptop Sales</h1>
-        <p>Your Trusted Laptop Store — Fair Prices Backed by Machine Learning</p>
+    <div class="header-bar">
+        <div>
+            <div class="brand">💻 Big Bang Laptop Sales</div>
+            <div class="tagline">Toko Laptop Terpercaya — Harga Adil dengan Machine Learning</div>
+        </div>
     </div>
 """, unsafe_allow_html=True)
 
-# ── Sidebar: Product Configurator ────────────────────────────────────────────
-st.sidebar.markdown("## 🛒 Configure Your Laptop")
-st.sidebar.caption("Select specs and click **Predict Price**.")
+# ── Trust Badges ─────────────────────────────────────────────────────────────
+st.markdown("""
+    <div class="trust-row">
+        <div class="trust-badge">🛡️ Garansi 5 Hari Rusak</div>
+        <div class="trust-badge">🚚 Gratis Ongkir Jabodetabek</div>
+        <div class="trust-badge">💳 Cicilan 0%</div>
+        <div class="trust-badge">🏷️ Diskon 4%</div>
+        <div class="trust-badge">🤖 Prediksi Harga AI</div>
+    </div>
+""", unsafe_allow_html=True)
 
-# Company selection
-company_list = sorted(category_options.get('Company', []))
-company = st.sidebar.selectbox("🏢 Manufacturer", company_list, index=0)
+# ── Hero Banner ──────────────────────────────────────────────────────────────
+st.markdown("""
+    <div class="hero-banner">
+        <h1>Cari Laptop Impianmu</h1>
+        <p>Konfigurasi spesifikasi, prediksi harga pasar, dan temukan rekomendasi terbaik</p>
+    </div>
+""", unsafe_allow_html=True)
 
-# Dynamic Product dropdown based on Company
-product_list = sorted(df_raw[df_raw['Company'] == company]['Product'].dropna().unique().tolist()) if not df_raw.empty else []
-product = st.sidebar.selectbox("📦 Product Line", product_list, index=0 if product_list else None)
+# ── Currency Selector (top right area) ───────────────────────────────────────
+col_spacer, col_currency = st.columns([4, 1])
+with col_currency:
+    selected_currency = st.selectbox("💱 Mata Uang", options=["IDR", "EUR", "USD", "GBP"], index=0)
 
-type_name = st.sidebar.selectbox("📂 Category", sorted(category_options.get('TypeName', [])))
-cpu_brand = st.sidebar.selectbox("⚙️ Processor Brand", sorted(category_options.get('Cpu_Brand', [])))
-gpu_brand = st.sidebar.selectbox("🎮 Graphics Brand", sorted(category_options.get('Gpu_Brand', [])))
-ram = st.sidebar.selectbox("💾 RAM (GB)", [2, 4, 6, 8, 12, 16, 24, 32, 64], index=3)
-opsys = st.sidebar.selectbox("🖥️ Operating System", sorted(category_options.get('OpSys', [])))
+# ── Filter Panel (Main Content Configurator) ─────────────────────────────────
+st.markdown('<div class="filter-panel">', unsafe_allow_html=True)
+st.markdown('<h3>🛠️ Filter & Konfigurasi Laptop</h3>', unsafe_allow_html=True)
 
-st.sidebar.markdown("---")
-st.sidebar.markdown("**📐 Display & Build**")
-inches = st.sidebar.slider("Screen Size (inches)", min_value=10.1, max_value=18.4, value=15.6, step=0.1)
-weight = st.sidebar.number_input("Weight (kg)", min_value=0.5, max_value=5.0, value=1.8, step=0.01)
-total_pixels = st.sidebar.number_input(
-    "Total Pixels (Width × Height)", min_value=500000, max_value=10000000, value=2073600, step=10000,
-    help="e.g. 1920×1080 = 2,073,600"
-)
-touchscreen = st.sidebar.checkbox("Touchscreen Display", value=False)
+# Row 1: Brand, Product, Category
+c1, c2, c3 = st.columns(3)
+with c1:
+    st.markdown('<div class="cfg-label">🏢 Manufacturer</div>', unsafe_allow_html=True)
+    company_list = sorted(category_options.get('Company', []))
+    company = st.selectbox("Manufacturer", company_list, index=0, label_visibility="collapsed", key="company_select")
 
-st.sidebar.markdown("---")
-st.sidebar.markdown("**💿 Storage**")
-has_ssd = st.sidebar.checkbox("Solid State Drive (SSD)", value=True)
-has_hdd = st.sidebar.checkbox("Hard Disk Drive (HDD)", value=False)
-has_hybrid = st.sidebar.checkbox("Hybrid Storage", value=False)
-has_flash = st.sidebar.checkbox("Flash Storage", value=False)
+    # Detect company change and reset product
+    if st.session_state.prev_company != company:
+        st.session_state.selected_product = None
+        st.session_state.prev_company = company
+        st.rerun()
 
-st.sidebar.markdown("---")
-predict_btn = st.sidebar.button("🔮 Predict Price", type="primary", use_container_width=True)
+with c2:
+    st.markdown('<div class="cfg-label">📦 Product Line</div>', unsafe_allow_html=True)
+    product_list = sorted(df_raw[df_raw['Company'] == company]['Product'].dropna().unique().tolist()) if not df_raw.empty else []
+    if not product_list:
+        product = st.selectbox("Product", ["No products available"], label_visibility="collapsed", key="product_select")
+    else:
+        default_idx = 0
+        if st.session_state.selected_product and st.session_state.selected_product in product_list:
+            default_idx = product_list.index(st.session_state.selected_product)
+        product = st.selectbox("Product", product_list, index=default_idx, label_visibility="collapsed", key="product_select")
+        st.session_state.selected_product = product
 
-# ── Currency Selector ────────────────────────────────────────────────────────
-col_curr_left, col_curr_right = st.columns([1, 3])
-with col_curr_left:
-    st.markdown("<div class='section-title'>💱 Currency</div>", unsafe_allow_html=True)
-with col_curr_right:
-    selected_currency = st.selectbox(
-        "Display price in:", options=["EUR", "IDR", "USD", "GBP"], index=0, label_visibility="collapsed"
-    )
+with c3:
+    st.markdown('<div class="cfg-label">📂 Category</div>', unsafe_allow_html=True)
+    type_name = st.selectbox("Category", sorted(category_options.get('TypeName', [])), label_visibility="collapsed")
+
+# Row 2: Processor, Graphics, RAM, OS
+c4, c5, c6, c7 = st.columns(4)
+with c4:
+    st.markdown('<div class="cfg-label">⚙️ Processor Brand</div>', unsafe_allow_html=True)
+    cpu_brand = st.selectbox("Processor", sorted(category_options.get('Cpu_Brand', [])), label_visibility="collapsed")
+with c5:
+    st.markdown('<div class="cfg-label">🎮 Graphics Brand</div>', unsafe_allow_html=True)
+    gpu_brand = st.selectbox("Graphics", sorted(category_options.get('Gpu_Brand', [])), label_visibility="collapsed")
+with c6:
+    st.markdown('<div class="cfg-label">💾 RAM (GB)</div>', unsafe_allow_html=True)
+    ram = st.selectbox("RAM", [2, 4, 6, 8, 12, 16, 24, 32, 64], index=3, label_visibility="collapsed")
+with c7:
+    st.markdown('<div class="cfg-label">🖥️ Operating System</div>', unsafe_allow_html=True)
+    opsys = st.selectbox("OS", sorted(category_options.get('OpSys', [])), label_visibility="collapsed")
+
+# Row 3: Display & Portability
+c8, c9, c10 = st.columns(3)
+with c8:
+    st.markdown('<div class="cfg-label">📐 Screen Size (inches)</div>', unsafe_allow_html=True)
+    inches = st.slider("Screen", min_value=10.1, max_value=18.4, value=15.6, step=0.1, label_visibility="collapsed")
+with c9:
+    st.markdown('<div class="cfg-label">⚖️ Weight (kg)</div>', unsafe_allow_html=True)
+    weight = st.number_input("Weight", min_value=0.5, max_value=5.0, value=1.8, step=0.01, label_visibility="collapsed")
+with c10:
+    st.markdown('<div class="cfg-label">🖼️ Total Pixels</div>', unsafe_allow_html=True)
+    total_pixels = st.number_input("Pixels", min_value=500000, max_value=10000000, value=2073600, step=10000, label_visibility="collapsed", help="e.g. 1920×1080 = 2,073,600")
+
+# Row 4: Storage + Touchscreen + Button
+c11, c12, c13 = st.columns([3, 2, 1])
+with c11:
+    st.markdown('<div class="cfg-label">💿 Storage</div>', unsafe_allow_html=True)
+    scol1, scol2, scol3, scol4 = st.columns(4)
+    with scol1:
+        has_ssd = st.checkbox("SSD", value=True)
+    with scol2:
+        has_hdd = st.checkbox("HDD", value=False)
+    with scol3:
+        has_hybrid = st.checkbox("Hybrid", value=False)
+    with scol4:
+        has_flash = st.checkbox("Flash", value=False)
+with c12:
+    st.markdown('<div class="cfg-label">👆 Touchscreen</div>', unsafe_allow_html=True)
+    touchscreen = st.checkbox("Enable", value=False)
+with c13:
+    st.write("")
+    st.write("")
+    predict_btn = st.button("🔮 Prediksi Harga", type="primary", use_container_width=True)
+
+st.markdown('</div>', unsafe_allow_html=True)
 
 # ── Prediction & Results ─────────────────────────────────────────────────────
 if predict_btn:
-    if not product:
-        st.error("Please select a valid Product Line for the chosen Manufacturer.")
+    if not product or product == "No products available":
+        st.error("Silakan pilih Product Line yang valid untuk Manufacturer yang dipilih.")
         st.stop()
 
     input_dict = {
@@ -367,7 +500,7 @@ if predict_btn:
         'Touchscreen': int(touchscreen),
     }
 
-    with st.spinner("Analyzing market data & computing prediction..."):
+    with st.spinner("Menganalisis data pasar & menghitung prediksi..."):
         prepared = prepare_input_for_prediction(input_dict, bundle)
         pred_eur = float(bundle['model'].predict(prepared)[0])
 
@@ -390,12 +523,12 @@ if predict_btn:
     st.markdown(f"""
         <div class="price-box">
             <div class="price-tag">{format_price(pred_converted, selected_currency)}</div>
-            <div class="price-sub">Estimated Market Price &nbsp;|&nbsp; {SYMBOLS['EUR']}{pred_eur:,.2f} EUR</div>
+            <div class="price-sub">Perkiraan Harga Pasar &nbsp;|&nbsp; {SYMBOLS['EUR']}{pred_eur:,.2f} EUR</div>
         </div>
     """, unsafe_allow_html=True)
 
     # ── Selling Points ─────────────────────────────────────────────────────
-    st.markdown("<div class='section-title'>🏷️ Why You'll Love It</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>🏷️ Keunggulan Produk Ini</div>", unsafe_allow_html=True)
     selling_points = generate_selling_points(input_dict)
     cols = st.columns(min(len(selling_points), 3))
     for idx, (title, desc) in enumerate(selling_points):
@@ -409,34 +542,34 @@ if predict_btn:
             st.write("")
 
     # ── Business Recommendation ────────────────────────────────────────────
-    st.markdown("<div class='section-title'>🎯 Business Insight</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>🎯 Insight Bisnis</div>", unsafe_allow_html=True)
     rec_text = business_recommendation(pred_eur, input_dict, df_raw)
     st.markdown(f"""
         <div class="insight-box">
-            <h4>📊 Market Analysis</h4>
+            <h4>📊 Analisis Pasar</h4>
             <p>{rec_text}</p>
         </div>
     """, unsafe_allow_html=True)
 
     # ── Specs Summary ──────────────────────────────────────────────────────
-    st.markdown("<div class='section-title'>📋 Your Configuration</div>", unsafe_allow_html=True)
-    c1, c2, c3, c4 = st.columns(4)
-    with c1:
+    st.markdown("<div class='section-title'>📋 Spesifikasi Pilihan Anda</div>", unsafe_allow_html=True)
+    s1, s2, s3, s4 = st.columns(4)
+    with s1:
         st.metric("Brand", company)
-        st.metric("Category", type_name)
-    with c2:
+        st.metric("Kategori", type_name)
+    with s2:
         st.metric("RAM", f"{ram} GB")
         storage_list = [s for s, flag in [("SSD", has_ssd), ("HDD", has_hdd), ("Hybrid", has_hybrid), ("Flash", has_flash)] if flag]
         st.metric("Storage", ", ".join(storage_list) if storage_list else "None")
-    with c3:
-        st.metric("Screen", f'{inches}"')
-        st.metric("Weight", f"{weight} kg")
-    with c4:
-        st.metric("Processor", cpu_brand)
-        st.metric("Graphics", gpu_brand)
+    with s3:
+        st.metric("Layar", f'{inches}"')
+        st.metric("Berat", f"{weight} kg")
+    with s4:
+        st.metric("Prosesor", cpu_brand)
+        st.metric("Grafis", gpu_brand)
 
     # ── Similar Products ───────────────────────────────────────────────────
-    st.markdown("<div class='section-title'>🔍 Customers Also Considered</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>🔍 Pelanggan Juga Melihat</div>", unsafe_allow_html=True)
     similar = get_similar_products(pred_eur, input_dict, df_raw, n=3)
     if not similar.empty:
         sim_cols = st.columns(len(similar))
@@ -448,16 +581,16 @@ if predict_btn:
                         <div class="prod-name">{row['Product']}</div>
                         <div class="specs">
                             {row['TypeName']} &bull; {row['Ram']} RAM &bull; {row['Inches']}" &bull; {row['Weight']}<br>
-                            {row['Cpu'][:28]}{'...' if len(row['Cpu'])>28 else ''} &bull; {row['Gpu'][:28]}{'...' if len(row['Gpu'])>28 else ''}
+                            {row['Cpu'][:30]}{'...' if len(row['Cpu'])>30 else ''} &bull; {row['Gpu'][:30]}{'...' if len(row['Gpu'])>30 else ''}
                         </div>
                         <div class="price">{SYMBOLS['EUR']}{row['Price_euros']:,.2f}</div>
                     </div>
                 """, unsafe_allow_html=True)
     else:
-        st.info("No similar products found in the current dataset range. Try adjusting your specs.")
+        st.info("Tidak ada produk serupa dalam rentang dataset. Coba ubah spesifikasi Anda.")
 
     # ── Model Metrics (collapsible) ────────────────────────────────────────
-    with st.expander("📈 Model Performance & Details"):
+    with st.expander("📈 Performa Model & Detail"):
         metrics = bundle.get('metrics', {})
         m1, m2, m3 = st.columns(3)
         with m1:
@@ -473,44 +606,44 @@ if predict_btn:
         with m5:
             cv_r2 = metrics.get('CV_R2_mean', 0)
             st.metric("CV R² (Mean)", f"{cv_r2:.4f}" if isinstance(cv_r2, (int, float)) else "N/A")
-        st.info(f"**Model:** {bundle.get('model_name', 'Unknown')} | **Features:** {len(bundle.get('feature_names', []))} | **Encoding:** pd.get_dummies (drop_first={bundle['encoding']['drop_first']})")
+        st.info(f"**Model:** {bundle.get('model_name', 'Unknown')} | **Fitur:** {len(bundle.get('feature_names', []))} | **Encoding:** pd.get_dummies (drop_first={bundle['encoding']['drop_first']})")
 
 else:
     # ── Empty State ────────────────────────────────────────────────────────
-    st.info("👈 **Configure your laptop** in the sidebar and click **Predict Price** to see the results.")
+    st.info("👆 **Atur konfigurasi laptop** di panel Filter di atas, lalu klik **Prediksi Harga**.")
     st.markdown("""
         <div style="text-align:center; margin-top:3rem; color:#888;">
-            <p style="font-size:1.2rem;">✨ Welcome to <strong>Big Bang Laptop Sales</strong> ✨</p>
-            <p>Select your ideal laptop specs and our Extra Trees model will estimate the fair market price,<br>
-            highlight the selling points, and recommend similar products from our catalog.</p>
+            <p style="font-size:1.2rem;">✨ Selamat Datang di <strong>Big Bang Laptop Sales</strong> ✨</p>
+            <p>Pilih spesifikasi laptop ideal Anda dan model Extra Trees kami akan memperkirakan harga pasar yang adil,<br>
+            menyoroti keunggulan produk, dan merekomendasikan produk serupa dari katalog kami.</p>
         </div>
     """, unsafe_allow_html=True)
 
 # ── About This Project ───────────────────────────────────────────────────────
-with st.expander("ℹ️ About This Project"):
+with st.expander("ℹ️ Tentang Proyek Ini"):
     st.markdown("""
     **Digital Skola DS59 - Big Bang Final Project**
 
-    This laptop price prediction model was built as part of the Digital Skola Data Science bootcamp.
+    Aplikasi prediksi harga laptop ini dibangun sebagai bagian dari bootcamp Data Science Digital Skola.
 
     **Dataset:** [Laptop Price - Kaggle](https://www.kaggle.com/datasets/muhammetvarl/laptop-price)
-    - 1,303 laptop entries with 13 features
+    - 1,303 data laptop dengan 13 fitur
     - Target: Price in Euros (€174 - €6,099)
 
-    **Approach:**
-    - Feature engineering (CPU/GPU brands, storage types, screen resolution)
-    - Outlier removal using 3×IQR method
-    - One-hot encoding for categorical features
-    - Extra Trees Regressor with hyperparameter tuning evaluation
+    **Pendekatan:**
+    - Feature engineering (brand CPU/GPU, tipe storage, resolusi layar)
+    - Outlier removal dengan metode 3×IQR
+    - One-hot encoding untuk fitur kategorikal
+    - Extra Trees Regressor dengan evaluasi hyperparameter tuning
 
-    **Team:**
-    1. Fitria Novananda - Coordination + Slides
-    2. Rivaldo Haryono - EDA & Visualization
+    **Tim:**
+    1. Fitria Novananda - Koordinasi + Slide
+    2. Rivaldo Haryono - EDA & Visualisasi
     3. Rafael Wiliam Tan & Efraim Imanuel Parasak - Preprocessing & Model Training
-    4. Nastiti Yuanti - Model Evaluation & Documentation
+    4. Nastiti Yuanti - Evaluasi Model & Dokumentasi
     5. Morteza Ali - Streamlit Deployment
     """)
 
 # ── Footer ───────────────────────────────────────────────────────────────────
 st.markdown("---")
-st.caption("Digital Skola DS59 — Big Bang Final Project | Built with Streamlit & Scikit-Learn")
+st.caption("Digital Skola DS59 — Big Bang Final Project | Dibangun dengan Streamlit & Scikit-Learn")
